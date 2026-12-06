@@ -2583,34 +2583,6 @@ const USERS = [
         empId: "EMP-001"
     },
     {
-        username: "ahmed",
-        password: "ahmed",
-        role: "viewer",
-        name: "AHMED HASSAN",
-        empId: "EMP-005"
-    },
-    {
-        username: "ahmed",
-        password: "Ahmed2026",
-        role: "viewer",
-        name: "AHMED SAMY",
-        empId: "EMP-002"
-    },
-    {
-        username: "abdelrahman",
-        password: "Abdo2026",
-        role: "viewer",
-        name: "ABDELRAHMAN HOSSAM",
-        empId: "EMP-003"
-    },
-    {
-        username: "howaida",
-        password: "Howaida0000",
-        role: "viewer",
-        name: "HOWAIDA EL ARABY",
-        empId: "EMP-004"
-    },
-    {
         // VIEWER: يشوف كل البيانات (Dashboards / Records / Charts / Team) بدون إدخال أو تعديل أو حذف
         username: "admin",
         password: "admin",
@@ -2623,8 +2595,8 @@ function isViewer() { return currentUser?.role === 'viewer'; }
  
 // ===== DATA-ENTRY STAFF PER SECTION (غيّر الأكواد هنا لتغيير الاتنين في كل قسم) =====
 const ENTRY_STAFF = {
-    acetate: ['EMP-003', 'EMP-004'],   // AHMED SAMY, ABDELRAHMAN HOSSAM
-    sticker: ['EMP-001', 'EMP-002']    // HOWAIDA EL ARABY, YASSIN KHAN
+    acetate: ['EMP-001'],   // AHMED SAMY, ABDELRAHMAN HOSSAM
+    sticker: ['EMP-001']    // HOWAIDA EL ARABY, YASSIN KHAN
 };
 function entryStaffUsers(section) {
     return (ENTRY_STAFF[section] || []).map(id => USERS.find(u => u.empId === id)).filter(Boolean);
