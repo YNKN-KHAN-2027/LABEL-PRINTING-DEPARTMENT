@@ -1134,6 +1134,18 @@ body.has-side{padding-left:0!important;}
 #side{width:auto;padding:8px;} #side .brand{display:none;}
 }
 </style>
+<style id="forms-pro">
+@media screen{
+.form-field label{font-size:11px!important;font-weight:700!important;color:#475569!important;letter-spacing:.3px!important;margin-bottom:5px!important;display:block;}
+.form-field input,.form-field select,.form-field textarea{height:40px;width:100%;box-sizing:border-box;font-size:13px!important;padding:0 12px!important;border-radius:8px!important;background:#fbfcfe!important;}
+.form-field textarea{height:auto;padding:10px 12px!important;}
+.form-grid{gap:14px 16px!important;}
+#poSection .form-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+#poSection .po-item{grid-template-columns:2.4fr repeat(5,minmax(0,1fr));background:#f6f8fc;border:1px solid #e4e7ee;border-radius:10px;padding:14px;margin-top:14px;}
+#poSection .po-actions{display:flex;justify-content:space-between;gap:10px;margin-top:16px;border-top:1px solid #e4e7ee;padding-top:16px;}
+}
+@media screen and (max-width:1000px){#poSection .form-grid,#poSection .po-item{grid-template-columns:repeat(2,minmax(0,1fr));}}
+</style>
 </head>
 <body>
  
@@ -1560,6 +1572,11 @@ function lgxForgot(e) { if (e) e.preventDefault(); document.getElementById('lgxH
 </div>
 <div class="hub-card" onclick="openPO('entry')">
 <div class="hub-card-title">DATA ENTRY</div>
+<div class="hub-card-sub">Purchase Orders</div>
+<span class="hub-card-go">OPEN →</span>
+</div>
+<div class="hub-card" onclick="openPO('consume')">
+<div class="hub-card-title">Consumption</div>
 <div class="hub-card-sub">Purchase Orders</div>
 <span class="hub-card-go">OPEN →</span>
 </div>
@@ -2377,7 +2394,7 @@ function lgxForgot(e) { if (e) e.preventDefault(); document.getElementById('lgxH
 <div id="devToolsWarning">
     <div class="dtw-icon">🔒</div>
     <div class="dtw-title">ACCESS RESTRICTED</div>
-    <div class="dtw-sub">Developer tools are disabled on this system.<br>Please close them to continue using Master Label Printing System.</div>
+    <div class="dtw-sub">Developer tools are disabled on this system.<br>Please close them to continue using GII Label Printing System.</div>
 </div>
  
 <script>
@@ -2602,7 +2619,7 @@ function _restoreBtn(r) {
     const recs = r.action === 'delete' && r.details && r.details.records;
     if (r.action !== 'delete' || !ynknIsOwner()) return '';
     if (!recs) return '<div class="al-det">حذف قديم: الداتا متحفظتش، مينفعش يترجع</div>';
-    return `<div><button type="button" onclick="alRestore(${r.id})" style="margin-top:6px;padding:4px 12px;border:0;border-radius:8px;background:#16a34a;color:#fff;font-weight:700;cursor:pointer;">↩ استرجاع (${recs.length})</button></div>`;
+    return `<div><button type="button" onclick="alRestore(${r.id})" style="margin-top:6px;padding:4px 12px;border:0;border-radius:8px;background:#16a34a;color:#fff;font-weight:700;cursor:pointer;">↩ RESTORE (${recs.length})</button></div>`;
 }
 let _alRestoring = false;
 async function alRestore(logId) {
@@ -2633,7 +2650,7 @@ async function jsonExport() {
     if (!ynknIsOwner()) return;
     await fetchData();
     const offline = document.getElementById('syncBadge')?.classList.contains('error');
-    if (offline && !confirm('مفيش اتصال، هصدر النسخة المحلية. تكمل؟')) return;
+    if (offline && !confirm('مفيش اتصال، هصدر النسخة المحلية. Continue?')) return;
     const data = { exportedAt: new Date().toISOString(), records: _mergedNow(), history: reportHistory };
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
@@ -6602,7 +6619,7 @@ function toggleToolFull(){
 }
 window.addEventListener('resize', _fitToolFrame);
 </script>
-<nav id="side" class="no-print"><div class="brand">Master Label Printing<small>Label &amp; Printing Department</small></div><button data-s="hub" onclick="showHub()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><h4>Acetate</h4><button data-s="acetateDashboard" onclick="showSection('acetateDashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Dashboard</button><button data-s="dataEntry" onclick="showSection('dataEntry')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>Data entry</button><button data-s="records" onclick="showSection('records')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>Records</button><button data-s="acetateBrand" onclick="showSection('acetateBrand')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8h.1"/></svg>Brands</button><button data-s="charts" onclick="showSection('charts')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Charts</button><button data-s="team" onclick="showSection('team')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-7 12-7 12 0M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></svg>Team</button><h4>Sticker</h4><button data-s="stickerDashboard" onclick="showSection('stickerDashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Dashboard</button><button data-s="stickerEntry" onclick="showSection('stickerEntry')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>Data entry</button><button data-s="stickerRecords" onclick="showSection('stickerRecords')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>Records</button><button data-s="stickerBrand" onclick="showSection('stickerBrand')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8h.1"/></svg>Brands</button><button data-s="stickerCharts" onclick="showSection('stickerCharts')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Charts</button><button data-s="stickerTeam" onclick="showSection('stickerTeam')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-7 12-7 12 0M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></svg>Team</button><h4>Purchase Orders</h4><button data-s="po-dashboard" onclick="openPO('dashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Dashboard</button><button data-s="po-entry" onclick="openPO('entry')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>Data entry</button><button data-s="po-records" onclick="openPO('records')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>Records</button><button data-s="po-brands" onclick="openPO('brands')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8h.1"/></svg>Brands</button><button data-s="po-charts" onclick="openPO('charts')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Charts</button><button data-s="po-team" onclick="openPO('team')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-7 12-7 12 0M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></svg>Team</button><h4>More</h4><button data-s="otherSticker" onclick="showSection('otherSticker')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10l-6 6H4zM14 20v-6h6"/></svg>Other sticker</button><button data-s="tools" onclick="showSection('tools')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 005 5l-9 9-4-4 9-9z"/></svg>Tools</button></nav>
+<nav id="side" class="no-print"><div class="brand">GII Label Printing<small>Label &amp; Printing Department</small></div><button data-s="hub" onclick="showHub()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><h4>Acetate</h4><button data-s="acetateDashboard" onclick="showSection('acetateDashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Dashboard</button><button data-s="dataEntry" onclick="showSection('dataEntry')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>Data entry</button><button data-s="records" onclick="showSection('records')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>Records</button><button data-s="acetateBrand" onclick="showSection('acetateBrand')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8h.1"/></svg>Brands</button><button data-s="charts" onclick="showSection('charts')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Charts</button><button data-s="team" onclick="showSection('team')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-7 12-7 12 0M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></svg>Team</button><h4>Sticker</h4><button data-s="stickerDashboard" onclick="showSection('stickerDashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Dashboard</button><button data-s="stickerEntry" onclick="showSection('stickerEntry')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>Data entry</button><button data-s="stickerRecords" onclick="showSection('stickerRecords')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>Records</button><button data-s="stickerBrand" onclick="showSection('stickerBrand')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8h.1"/></svg>Brands</button><button data-s="stickerCharts" onclick="showSection('stickerCharts')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Charts</button><button data-s="stickerTeam" onclick="showSection('stickerTeam')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-7 12-7 12 0M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></svg>Team</button><h4>Purchase Orders</h4><button data-s="po-dashboard" onclick="openPO('dashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Dashboard</button><button data-s="po-entry" onclick="openPO('entry')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>Data entry</button><button data-s="po-consume" onclick="openPO('consume')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>Consumption</button><button data-s="po-records" onclick="openPO('records')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>Records</button><button data-s="po-brands" onclick="openPO('brands')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8h.1"/></svg>Brands</button><button data-s="po-charts" onclick="openPO('charts')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Charts</button><button data-s="po-team" onclick="openPO('team')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-7 12-7 12 0M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></svg>Team</button><h4>More</h4><button data-s="otherSticker" onclick="showSection('otherSticker')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10l-6 6H4zM14 20v-6h6"/></svg>Other sticker</button><button data-s="tools" onclick="showSection('tools')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 005 5l-9 9-4-4 9-9z"/></svg>Tools</button></nav>
 <script>
 (function () {
   const mark = n => document.querySelectorAll('#side button').forEach(b => b.classList.toggle('on', b.dataset.s === n));
@@ -6629,33 +6646,33 @@ async function poSave(change) {   // re-read first so other devices are not over
         const { error } = await _supabase.from(STATE_TABLE).upsert({ id: PO_ROW, records: list, history: [], updated_at: new Date().toISOString() });
         if (error) throw error;
         _po = list; return true;
-    } catch (e) { alert('الحفظ فشل: ' + e.message); return false; }
+    } catch (e) { alert('Save failed: ' + e.message); return false; }
 }
 const _sum = (a, f) => a.reduce((t, x) => t + (Number(f(x)) || 0), 0);
 const _qty = p => _sum(p.items || [], i => i.qty);
-const _used = p => _sum(p.consumptions || [], c => c.totalStickers);
+const _used = p => _sum((p.consumptions || []).filter(c => !c.deleted), c => c.totalStickers);
 const _val = p => _sum(p.items || [], i => i.qty * i.price);
 const _live = () => _po.filter(p => !p.deleted);
-const _table = (h, rows) => `<div class="table-wrap"><div style="overflow-x:auto"><table><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('') || `<tr><td colspan="${h.length}">NO DATA</td></tr>`}</tbody></table></div></div>`;
+const _table = (h, rows) => `<div class="table-wrap"><div style="overflow-x:auto"><table><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('') || `<tr><td colspan="${h.length}">No data yet</td></tr>`}</tbody></table></div></div>`;
 function _group(key, label) {
     const g = {};
     _live().forEach(p => (g[key(p) || '—'] = g[key(p) || '—'] || []).push(p));
     return _table([label, 'POs', 'QTY', 'USED', 'VALUE'], Object.entries(g).map(([k, a]) => `<tr><td><b>${_e(k)}</b></td><td>${a.length}</td><td>${_n(_sum(a, _qty))}</td><td>${_n(_sum(a, _used))}</td><td>${_n(_sum(a, _val))}</td></tr>`));
 }
 const _field = (id, label, v, type) => `<div class="form-field"><label>${label}</label><input id="po_${id}" type="${type || 'text'}" value="${_e(v || '')}"></div>`;
-const _item = i => `<div class="form-grid po-item">${['desc:ITEM', 'uom:UOM', 'qty:QTY', 'price:PRICE', 'cost:COST', 'sellingPrice:SELLING PRICE'].map(x => { const [k, l] = x.split(':'); return `<div class="form-field"><label>${l}</label><input data-k="${k}" value="${_e((i || {})[k] ?? '')}"></div>`; }).join('')}</div>`;
+const _item = i => `<div class="form-grid po-item" data-id="${_e((i || {}).id || '')}">${['desc:ITEM', 'uom:UOM', 'qty:QTY', 'price:PRICE', 'cost:COST', 'sellingPrice:SELLING PRICE'].map(x => { const [k, l] = x.split(':'); return `<div class="form-field"><label>${l}</label><input data-k="${k}" value="${_e((i || {})[k] ?? '')}"></div>`; }).join('')}</div>`;
 const PO_VIEWS = {
     dashboard() {
         const a = _live(), q = _sum(a, _qty), u = _sum(a, _used);
-        return `<div class="hub-stats">${[['PURCHASE ORDERS', a.length], ['TOTAL QTY', q], ['USED', u], ['REMAINING', q - u], ['VALUE', _sum(a, _val)]].map(([l, v]) => `<div class="stat-card"><div class="stat-value">${_n(v)}</div><div class="stat-label">${l}</div></div>`).join('')}</div>`;
+        return `<div class="hub-stats">${[['PURCHASE ORDERS', a.length], ['TOTAL QTY', q], ['USED', u], ['REMAINING', q - u], ['VALUE', _sum(a, _val)]].map(([l, v]) => `<div class="stat-card"><div class="stat-value">${_n(v)}</div><div class="stat-label">${l}</div></div>`).join('')}</div>` + _alerts() + _stock();
     },
     entry() {
         const p = _po.find(x => x.id === _poEdit) || {};
-        return `<div class="form-section"><div class="section-label">${p.id ? 'Edit' : 'New'} Purchase Order</div><div class="form-grid">${_field('pono', 'PO NO', p.pono)}${_field('date', 'DATE', p.date, 'date')}${_field('delivery', 'DELIVERY', p.delivery)}${_field('supplier', 'SUPPLIER', p.supplier)}${_field('buyer', 'BRAND / BUYER', p.buyer)}${_field('ref', 'REF', p.ref)}${_field('notes', 'NOTES', p.notes)}</div><div id="poItems">${(p.items || [null]).map(_item).join('')}</div><button class="btn btn-print" onclick="document.getElementById('poItems').insertAdjacentHTML('beforeend', _item())">+ ITEM</button> <button class="btn btn-save" onclick="poSubmit()">SAVE PURCHASE ORDER</button></div>`;
+        return `<div class="form-section"><div class="section-label">${p.id ? 'Edit' : 'New'} Purchase Order</div><div class="form-grid">${_field('pono', 'PO NO', p.pono)}${_field('date', 'DATE', p.date, 'date')}${_field('delivery', 'DELIVERY', p.delivery)}${_field('factory', 'FACTORY NAME', p.factory)}${_field('supplier', 'SUPPLIER', p.supplier)}${_field('buyer', 'BRAND / BUYER', p.buyer)}${_field('ref', 'REF', p.ref)}${_field('notes', 'NOTES', p.notes)}</div><div id="poItems">${(p.items || [null]).map(_item).join('')}</div><div class="po-actions"><button class="btn btn-print" onclick="document.getElementById('poItems').insertAdjacentHTML('beforeend', _item())">+ ITEM</button> <button class="btn btn-save" onclick="poSubmit()">SAVE PURCHASE ORDER</button></div></div>`;
     },
     records() {
         return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><input type="search" placeholder="Search…" oninput="document.querySelectorAll('#poSection tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none')"><button class="btn btn-excel" onclick="poExport()">⬇ EXPORT JSON</button><button class="btn btn-print" onclick="poImport()">IMPORT OLD POs</button></div>` +
-            _table(['PO NO', 'DATE', 'BRAND', 'SUPPLIER', 'QTY', 'USED', 'REMAINING', 'ENTERED BY', ''], _po.map(p => `<tr style="${p.deleted ? 'opacity:.5' : ''}"><td><b>${_e(p.pono)}</b></td><td>${_e(p.date)}</td><td>${_e(p.buyer)}</td><td>${_e(p.supplier)}</td><td>${_n(_qty(p))}</td><td>${_n(_used(p))}</td><td>${_n(_qty(p) - _used(p))}</td><td>${_e(p.enteredBy)}</td><td style="white-space:nowrap">${isViewer() ? '' : p.deleted ? `<button class="btn btn-save" data-id="${_e(p.id)}" onclick="poFlag(this.dataset.id,false)">↩ استرجاع</button>` : `<button class="btn btn-print" data-id="${_e(p.id)}" onclick="_poEdit=this.dataset.id;openPO('entry',true)">EDIT</button> <button class="btn btn-delete" data-id="${_e(p.id)}" onclick="confirm('حذف الـ PO؟')&&poFlag(this.dataset.id,true)">✕</button>`}</td></tr>`));
+            _table(['PO NO', 'DATE', 'FACTORY', 'BRAND', 'SUPPLIER', 'QTY', 'USED', 'REMAINING', 'ENTERED BY', ''], _po.map(p => `<tr style="${p.deleted ? 'opacity:.5' : ''}"><td><b>${_e(p.pono)}</b></td><td>${_e(p.date)}</td><td>${_e(p.factory)}</td><td>${_e(p.buyer)}</td><td>${_e(p.supplier)}</td><td>${_n(_qty(p))}</td><td>${_n(_used(p))}</td><td>${_n(_qty(p) - _used(p))}</td><td>${_e(p.enteredBy)}</td><td style="white-space:nowrap">${isViewer() ? '' : p.deleted ? `<button class="btn btn-save" data-id="${_e(p.id)}" onclick="poFlag(this.dataset.id,false)">↩ RESTORE</button>` : `<button class="btn btn-print" data-id="${_e(p.id)}" onclick="_poEdit=this.dataset.id;openPO('entry',true)">EDIT</button> <button class="btn btn-delete" data-id="${_e(p.id)}" onclick="confirm('Delete this PO?')&&poFlag(this.dataset.id,true)">✕</button>`}</td></tr>`));
     },
     brands: () => _group(p => p.buyer, 'BRAND'),
     team: () => _group(p => p.enteredBy, 'ENTERED BY'),
@@ -6663,36 +6680,141 @@ const PO_VIEWS = {
         const g = {};
         _live().forEach(p => { const m = (p.date || '').slice(0, 7) || '—'; g[m] = (g[m] || 0) + _qty(p); });
         const max = Math.max(1, ...Object.values(g));
-        return `<div class="form-section"><div class="section-label">Quantity per month</div>${Object.keys(g).sort().map(m => `<div style="display:flex;gap:10px;align-items:center;margin:8px 0"><span style="width:70px">${_e(m)}</span><div style="flex:1"><div style="height:18px;border-radius:4px;background:var(--blue);width:${g[m] / max * 100}%"></div></div><b>${_n(g[m])}</b></div>`).join('') || 'NO DATA'}</div>`;
+        return `<div class="form-section"><div class="section-label">Quantity per month</div>${Object.keys(g).sort().map(m => `<div style="display:flex;gap:10px;align-items:center;margin:8px 0"><span style="width:70px">${_e(m)}</span><div style="flex:1"><div style="height:18px;border-radius:4px;background:var(--blue);width:${g[m] / max * 100}%"></div></div><b>${_n(g[m])}</b></div>`).join('') || 'No data yet'}</div>`;
     }
 };
+// ---------------- consumption, stock and alerts ----------------
+const _itemUsed = (p, id) => _sum((p.consumptions || []).filter(c => !c.deleted && c.itemId === id), c => c.totalStickers);
+const _rows = () => _live().flatMap(p => (p.items || []).map(i => { const used = _itemUsed(p, i.id), rem = i.qty - used; return { p, i, used, rem, pct: i.qty ? used / i.qty * 100 : 0 }; }));
+const _tag = r => r.rem <= 0 ? '<b style="color:var(--danger)">FINISHED</b>' : r.pct >= 90 ? '<b style="color:var(--danger)">⚠ CRITICAL</b>' : r.pct >= 70 ? '<b style="color:#c2620a">⚠ LOW</b>' : 'AVAILABLE';
+const _stockTable = rows => _table(['PO NO', 'ITEM', 'QTY', 'USED', 'REMAINING', 'STATUS'], rows.map(r => `<tr><td><b>${_e(r.p.pono)}</b></td><td>${_e(r.i.desc)}</td><td>${_n(r.i.qty)}</td><td>${_n(r.used)}</td><td><b>${_n(r.rem)}</b></td><td>${_tag(r)}</td></tr>`));
+const _stock = () => `<div class="section-label" style="margin-top:18px">Remaining balance</div>` + _stockTable(_rows());
+function _alerts() {
+    const low = _rows().filter(r => r.pct >= 70).sort((a, b) => b.pct - a.pct);
+    return low.length ? `<div class="section-label" style="margin-top:18px;color:var(--danger)">⚠ Quantity alerts (${low.length})</div>` + _stockTable(low) : '';
+}
+const _CF = ['date:DATE', 'unit:UNIT', 'brand:BRAND', 'styleNo:STYLE NO', 'poNo:ORDER NO', 'color:COLOR', 'colorCode:COLOR CODE', 'part:PART', 'totalCTN:TOTAL CTN', 'totalStickers:CONSUMED QTY', 'remark:REMARK'];
+PO_VIEWS.consume = () => {
+    const open = _rows();
+    const log = _live().flatMap(p => (p.consumptions || []).map(c => ({ p, c }))).reverse();
+    return `<div class="form-section"><div class="form-grid"><div class="form-field" style="grid-column:1/-1"><label>PO / ITEM</label><select id="cf_item" onchange="poLeft()"><option value="">Select…</option>${open.map(r => `<option value="${_e(r.p.id)}|${_e(r.i.id)}" data-rem="${r.rem}">${_e(r.p.pono)} — ${_e(r.i.desc)} (remaining ${_n(r.rem)})</option>`).join('')}</select></div>${_CF.map(x => { const [k, l] = x.split(':'); return `<div class="form-field"><label>${l}</label><input id="cf_${k}" type="${k === 'date' ? 'date' : /total/.test(k) ? 'number' : 'text'}" ${k === 'totalStickers' ? 'min="1" oninput="poLeft()"' : ''}></div>`; }).join('')}</div><div id="cf_left" style="font-weight:700;margin:10px 0"></div><button class="btn btn-save" onclick="poConsume()">DEDUCT FROM PO</button></div>` +
+        _alerts() + `<div class="section-label" style="margin-top:18px">Consumption log</div>` +
+        _table(['DATE', 'PO NO', 'ITEM', 'STYLE', 'COLOR', 'QTY', 'BY', ''], log.map(({ p, c }) => `<tr style="${c.deleted ? 'opacity:.5' : ''}"><td>${_e(c.date)}</td><td>${_e(p.pono)}</td><td>${_e((p.items.find(i => i.id === c.itemId) || {}).desc)}</td><td>${_e(c.styleNo)}</td><td>${_e(c.color)}</td><td><b>${_n(c.totalStickers)}</b></td><td>${_e(c.enteredBy)}</td><td><button class="btn ${c.deleted ? 'btn-save' : 'btn-delete'}" data-p="${_e(p.id)}" data-c="${_e(c.id)}" onclick="poCons(this.dataset.p,this.dataset.c,${!c.deleted})">${c.deleted ? '↩ RESTORE' : '✕'}</button></td></tr>`));
+};
+function poLeft() {
+    const o = document.getElementById('cf_item').selectedOptions[0];
+    const q = Number(document.getElementById('cf_totalStickers').value) || 0;
+    document.getElementById('cf_left').textContent = o.value ? `Available ${_n(o.dataset.rem)} — remaining after deduction ${_n(o.dataset.rem - q)}` : '';
+}
+let _poBusy = false;
+async function poConsume() {
+    const [pid, iid] = document.getElementById('cf_item').value.split('|');
+    const c = { id: 'c_' + Date.now(), itemId: iid, enteredBy: currentUser.name };
+    _CF.forEach(x => { const k = x.split(':')[0]; c[k] = document.getElementById('cf_' + k).value.trim(); });
+    c.totalStickers = Math.floor(Number(c.totalStickers)); c.totalCTN = Number(c.totalCTN) || 0;
+    if (_poBusy) return;
+    if (!pid || !(c.totalStickers > 0)) { alert('Select an item and enter the quantity.'); return; }
+    _poBusy = true;
+    let after;
+    const ok = await poSave(list => {
+        const p = list.find(x => x.id === pid), it = p.items.find(i => i.id === iid);
+        const rem = it.qty - _itemUsed(p, iid);
+        if (c.totalStickers > rem && !confirm(`Requested quantity ${_n(c.totalStickers)} exceeds available ${_n(rem)}. Continue?`)) return;
+        (p.consumptions = p.consumptions || []).push(c);
+        after = { p, it, rem: rem - c.totalStickers };
+    });
+    _poBusy = false;
+    if (!ok || !after) return;
+    if (after.rem <= after.it.qty * 0.3) alert(`⚠ Alert: ${after.p.pono} — ${after.it.desc}\nOnly ${_n(after.rem)} left of ${_n(after.it.qty)}`);
+    poDraw('consume');
+}
+async function poCons(pid, cid, deleted) {
+    if (deleted && !confirm('Cancel this deduction? The quantity returns to the balance.')) return;
+    if (await poSave(list => { const c = list.find(p => p.id === pid)?.consumptions.find(x => x.id === cid); if (c) c.deleted = deleted; })) poDraw('consume');
+}
+// ---------------- Excel / PDF export ----------------
+function _report() {
+    const bal = _rows().map(r => [r.p.pono, r.p.date || '', r.p.factory || '', r.p.buyer || '', r.p.supplier || '', r.i.desc, r.i.qty, r.used, r.rem, r.rem <= 0 ? 'FINISHED' : r.pct >= 90 ? 'CRITICAL' : r.pct >= 70 ? 'LOW' : 'AVAILABLE']);
+    const log = _live().flatMap(p => (p.consumptions || []).filter(c => !c.deleted).map(c => [c.date || '', p.pono, (p.items.find(i => i.id === c.itemId) || {}).desc || '', c.brand || '', c.styleNo || '', c.color || '', c.part || '', Number(c.totalCTN) || 0, Number(c.totalStickers) || 0, c.enteredBy || '', c.remark || '']));
+    return [
+        { name: 'Balance', head: ['PO NO', 'DATE', 'FACTORY', 'BRAND', 'SUPPLIER', 'ITEM', 'QTY', 'USED', 'REMAINING', 'STATUS'], body: bal },
+        { name: 'Consumption', head: ['DATE', 'PO NO', 'ITEM', 'BRAND', 'STYLE', 'COLOR', 'PART', 'CTN', 'QTY', 'BY', 'REMARK'], body: log }
+    ];
+}
+const _today = () => new Date().toLocaleDateString('en-CA');
+function poExcel() {
+    const wb = XLSX.utils.book_new();
+    _report().forEach(t => {
+        const ws = XLSX.utils.aoa_to_sheet([t.head, ...t.body]);
+        ws['!cols'] = t.head.map(() => ({ wch: 16 }));
+        XLSX.utils.book_append_sheet(wb, ws, t.name);
+    });
+    XLSX.writeFile(wb, `purchase_orders_${_today()}.xlsx`);
+}
+function poPdf() {
+    const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+    const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), now = new Date();
+    const stamp = `DATE: ${now.toLocaleDateString('en-GB')}   TIME: ${now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}`;
+    const sign = y => [[25, 'RECEIVED BY'], [W - 90, 'AUTHORISED SIGNATORY']].forEach(([x, t]) => {
+        doc.setDrawColor(70); doc.line(x, y, x + 65, y);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(20); doc.text(t, x + 32.5, y + 6, { align: 'center' });
+    });
+    _report().forEach((t, n) => {
+        if (n) doc.addPage();
+        const header = () => {
+            doc.setFillColor(226, 227, 232); doc.rect(0, 0, W, 34, 'F');
+            doc.setTextColor(30, 34, 45); doc.setFont('helvetica', 'bold'); doc.setFontSize(18);
+            doc.text('GLOBE INTERNATIONAL INDUSTRIES', 10, 12);
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+            doc.text(`PURCHASE ORDERS - ${t.name.toUpperCase()} REPORT`, 10, 20);
+            doc.setFontSize(9); doc.setTextColor(90); doc.text(stamp, 10, 27);
+        };
+        const totals = t.head.map((h, k) => ['QTY', 'USED', 'REMAINING', 'CTN'].includes(h) ? t.body.reduce((a, r) => a + (Number(r[k]) || 0), 0) : '');
+        const first = totals.findIndex(v => v !== '');
+        totals[first - 1] = 'GRAND TOTAL';
+        doc.autoTable({
+            head: [t.head], body: t.body, foot: [totals], showFoot: 'lastPage', theme: 'grid',
+            margin: { top: 38, left: 10, right: 10, bottom: 14 },
+            styles: { fontSize: 8, halign: 'center', valign: 'middle', cellPadding: 2.5, lineColor: [210, 212, 218], lineWidth: 0.2 },
+            headStyles: { fillColor: [226, 227, 232], textColor: [30, 34, 45], fontStyle: 'bold' },
+            footStyles: { fillColor: [226, 227, 232], textColor: [30, 34, 45], fontStyle: 'bold' },
+            didDrawPage: header
+        });
+        if (doc.lastAutoTable.finalY > H - 40) { doc.addPage(); header(); }
+        sign(H - 28);
+    });
+    const pages = doc.internal.getNumberOfPages();
+    for (let i = 1; i <= pages; i++) { doc.setPage(i); doc.setFontSize(8); doc.setTextColor(130); doc.text(`Page ${i} / ${pages}`, W - 10, H - 7, { align: 'right' }); }
+    doc.save(`purchase_orders_${_today()}.pdf`);
+}
 function poDraw(tab) {
-    const names = { dashboard: 'Dashboard', entry: 'Data Entry', records: 'Records', brands: 'Brands', charts: 'Charts', team: 'Team' };
-    document.getElementById('poSection').innerHTML = `<div class="section-back-bar no-print"><button class="btn-back" onclick="showHub()">← MAIN MENU</button></div><div class="hub-hero" style="margin-bottom:18px"><div class="hub-hello">PURCHASE ORDERS</div><div class="hub-title">${names[tab]}</div></div>` + PO_VIEWS[tab]();
+    const names = { dashboard: 'Dashboard', entry: 'Data Entry', consume: 'Consumption', records: 'Records', brands: 'Brands', charts: 'Charts', team: 'Team' };
+    document.getElementById('poSection').innerHTML = `<div class="section-back-bar no-print"><button class="btn-back" onclick="showHub()">← MAIN MENU</button></div><div class="hub-hero" style="margin-bottom:18px"><div class="hub-hello">PURCHASE ORDERS</div><div class="hub-title">${names[tab]}</div></div>` + (tab === 'entry' ? '' : `<div class="no-print" style="display:flex;gap:8px;margin-bottom:14px"><button class="btn btn-excel" onclick="poExcel()">⬇ EXPORT EXCEL</button><button class="btn btn-print" onclick="poPdf()">⬇ EXPORT PDF</button></div>`) + PO_VIEWS[tab]();
 }
 async function openPO(tab, keep) {
     if (!keep) _poEdit = null;
-    if (tab === 'entry' && isViewer()) return;
+    if ((tab === 'entry' || tab === 'consume') && isViewer()) return;
     showHub();
     document.getElementById('hubView').style.display = 'none';
     document.getElementById('poSection').style.display = 'block';
     document.querySelectorAll('#side button').forEach(b => b.classList.toggle('on', b.dataset.s === 'po-' + tab));
-    try { _po = await poRead(); } catch (e) { alert('تعذر تحميل الـ POs: ' + e.message); }
+    try { _po = await poRead(); } catch (e) { alert('Could not load POs: ' + e.message); }
     poDraw(tab);
 }
 async function poSubmit() {
     const v = id => document.getElementById('po_' + id).value.trim();
     const items = [...document.querySelectorAll('#poItems .po-item')].map(r => {
         const o = {}; r.querySelectorAll('input').forEach(i => o[i.dataset.k] = ['desc', 'uom'].includes(i.dataset.k) ? i.value.trim() : Number(i.value) || 0);
+        o.id = r.dataset.id;
         return o;
     }).filter(i => i.desc && i.qty > 0);
-    if (!v('pono') || !items.length) { alert('اكتب رقم الـ PO وصنف واحد على الأقل.'); return; }
+    if (!v('pono') || !items.length) { alert('Enter the PO number and at least one item.'); return; }
     const id = _poEdit || 'po_' + Date.now();
     const ok = await poSave(list => {
         const at = list.findIndex(p => p.id === id), old = list[at] || { id, consumptions: [], enteredBy: currentUser.name, createdAt: Date.now() };
-        items.forEach((it, n) => it.id = old.items?.[n]?.id || id + '_' + n + '_' + Date.now());
+        items.forEach((it, n) => it.id = it.id || id + '_' + n + '_' + Date.now());
         const po = { ...old, items };
-        ['pono', 'date', 'delivery', 'supplier', 'buyer', 'ref', 'notes'].forEach(k => po[k] = v(k));
+        ['pono', 'date', 'delivery', 'factory', 'supplier', 'buyer', 'ref', 'notes'].forEach(k => po[k] = v(k));
         at < 0 ? list.push(po) : list[at] = po;
     });
     if (ok) openPO('records');
@@ -6711,13 +6833,43 @@ async function poImport() {   // one-time copy from the old PO system; adds miss
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const old = (await res.json()).record.pos || [];
         let added = 0;
-        if (await poSave(list => old.forEach(p => { if (!list.some(x => x.id === p.id)) { list.push(p); added++; } }))) { alert(`اتنقل ${added} PO`); poDraw('records'); }
-    } catch (e) { alert('الاستيراد فشل: ' + e.message); }
+        if (await poSave(list => old.forEach(p => { if (!list.some(x => x.id === p.id)) { list.push(p); added++; } }))) { alert(`Imported ${added} PO`); poDraw('records'); }
+    } catch (e) { alert('Import failed: ' + e.message); }
 }
 ['showSection', 'showHub', 'openTool'].forEach(n => {
     const f = window[n];
     window[n] = function () { document.getElementById('poSection').style.display = 'none'; return f.apply(this, arguments); };
 });
+</script>
+<style id="side-acc">
+@media screen{
+#side button.grp{margin-top:8px;font-weight:700;font-size:14px;justify-content:space-between;text-transform:uppercase;background:#172036;color:#fff;}
+#side button.grp::after{content:"▸";color:#8b95a7;transition:transform .15s;}
+#side button.grp.open::after{transform:rotate(90deg);}
+#side .grp-items{display:none;padding:4px 0 2px 8px;}
+#side button.grp.open + .grp-items{display:block;}
+}
+@media screen and (max-width:800px){#side button.grp{margin:0 4px;gap:6px;} #side button.grp.open + .grp-items{display:flex;padding:0;}}
+</style>
+<script>
+(function () {
+  const side = document.getElementById('side'), heads = [];
+  const open = (h, on) => heads.forEach(x => { x.classList.toggle('open', x === h && on); x.setAttribute('aria-expanded', x === h && on); });
+  side.querySelectorAll('h4').forEach(h4 => {
+    if (!['Acetate', 'Sticker', 'Purchase Orders'].includes(h4.textContent.trim())) return;
+    const head = document.createElement('button'), box = document.createElement('div');
+    head.type = 'button'; head.className = 'grp'; head.textContent = h4.textContent.trim(); box.className = 'grp-items';
+    while (h4.nextElementSibling && h4.nextElementSibling.tagName === 'BUTTON') box.appendChild(h4.nextElementSibling);
+    h4.replaceWith(head, box);
+    head.onclick = () => open(head, !head.classList.contains('open'));
+    heads.push(head);
+  });
+  // keep the group of the current page open
+  new MutationObserver(list => list.forEach(m => {
+    const b = m.target, box = b.parentElement;
+    if (b.classList.contains('on') && box.classList.contains('grp-items')) open(box.previousElementSibling, true);
+  })).observe(side, { subtree: true, attributes: true, attributeFilter: ['class'] });
+})();
 </script>
 </body>
 </html>
