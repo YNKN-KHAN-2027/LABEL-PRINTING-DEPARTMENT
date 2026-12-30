@@ -1146,6 +1146,16 @@ body.has-side{padding-left:0!important;}
 }
 @media screen and (max-width:1000px){#poSection .form-grid,#poSection .po-item{grid-template-columns:repeat(2,minmax(0,1fr));}}
 </style>
+<style id="po-table-fit">
+@media screen{
+#poSection table{width:100%;table-layout:auto;}
+#poSection th,#poSection td{white-space:nowrap;padding:10px 8px!important;font-size:12px!important;vertical-align:middle;}
+#poSection th{font-size:11px!important;}
+#poSection td.po-wrap{white-space:normal;min-width:190px;}
+#poSection .po-act{display:flex;gap:6px;justify-content:center;}
+#poSection .po-act .btn{margin:0!important;height:32px;min-height:32px;min-width:0;width:auto;padding:0 12px!important;font-size:11px;line-height:1;}
+}
+</style>
 </head>
 <body>
  
@@ -5172,8 +5182,11 @@ function exportStickersToPDF() {
     }
     if (!selData.length) { alert('No sticker data to export.'); return; }
 
+    // spaces around hyphens let long colour lists wrap between names, not inside them
+    selData.forEach(r => r[3] = String(r[3]).replace(/\s*-\s*/g, ' - '));
+
     selData.push([
-        {content:'GRAND TOTAL', colSpan:9, styles:{halign:'right',fontStyle:'bold',fillColor:PDF_TOTAL_BG}},
+        {content:'GRAND TOTAL', colSpan:9, styles:{halign:'center',fontStyle:'bold',fillColor:PDF_TOTAL_BG}},
         {content:String(selTotal), styles:{halign:'center',fontStyle:'bold',fillColor:PDF_TOTAL_BG}},
         {content:'', styles:{fillColor:PDF_TOTAL_BG}}
     ]);
@@ -5208,17 +5221,17 @@ function exportStickersToPDF() {
             minCellHeight: 9
         },
         columnStyles: {
-            0: { cellWidth: 30, fontSize: 8 },   // BRAND — أعرض + خط أصغر عشان DECATHLON تفضل في سطر واحد
-            1: { cellWidth: 24 },   // STYLE NO
-            2: { cellWidth: 44 },   // PO NO — لسه واسع للأرقام الطويلة
-            3: { cellWidth: 24 },   // COLOR
-            4: { cellWidth: 20 },   // PART
-            5: { cellWidth: 22 },   // TOTAL CTN / POLYBAG
-            6: { cellWidth: 14 },   // SIZE (CM)
-            7: { cellWidth: 13 },   // SIDES
-            8: { cellWidth: 13 },   // PER SHEET
-            9: { cellWidth: 32 },   // TOTAL STICKER (SHEETS)
-            10:{ cellWidth: 28 }    // DATE
+            0: { cellWidth: 24 },
+            1: { cellWidth: 30 },
+            2: { cellWidth: 26 },
+            3: { cellWidth: 52 },
+            4: { cellWidth: 30 },
+            5: { cellWidth: 24 },
+            6: { cellWidth: 16 },
+            7: { cellWidth: 14 },
+            8: { cellWidth: 13 },
+            9: { cellWidth: 28 },
+            10: { cellWidth: 20 }
         },
         rowPageBreak: 'avoid',
         willDrawPage: d => { if (d.pageNumber > 1) pdfGrayPage(doc); }
@@ -6734,10 +6747,10 @@ async function poCons(pid, cid, deleted) {
 }
 // ---------------- Excel / PDF export ----------------
 function _report() {
-    const bal = _rows().map(r => [r.p.pono, r.p.date || '', r.p.factory || '', r.p.buyer || '', r.p.supplier || '', r.i.desc, r.i.qty, r.used, r.rem, r.rem <= 0 ? 'FINISHED' : r.pct >= 90 ? 'CRITICAL' : r.pct >= 70 ? 'LOW' : 'AVAILABLE']);
+    const bal = _rows().map(r => [r.p.pono, r.p.date || '', r.p.buyer || '', r.p.factory || '', r.p.supplier || '', r.i.desc, r.i.qty, r.used, r.rem, r.rem <= 0 ? 'FINISHED' : r.pct >= 90 ? 'CRITICAL' : r.pct >= 70 ? 'LOW' : 'AVAILABLE']);
     const log = _live().flatMap(p => (p.consumptions || []).filter(c => !c.deleted).map(c => [c.date || '', p.pono, (p.items.find(i => i.id === c.itemId) || {}).desc || '', c.brand || '', c.styleNo || '', c.color || '', c.part || '', Number(c.totalCTN) || 0, Number(c.totalStickers) || 0, c.enteredBy || '', c.remark || '']));
     return [
-        { name: 'Balance', head: ['PO NO', 'DATE', 'FACTORY', 'BRAND', 'SUPPLIER', 'ITEM', 'QTY', 'USED', 'REMAINING', 'STATUS'], body: bal },
+        { name: 'Balance', head: ['PO NO', 'DATE', 'BRAND', 'FACTORY NAME', 'SUPPLIER', 'ITEM', 'QTY', 'USED', 'REMAINING', 'STATUS'], body: bal },
         { name: 'Consumption', head: ['DATE', 'PO NO', 'ITEM', 'BRAND', 'STYLE', 'COLOR', 'PART', 'CTN', 'QTY', 'BY', 'REMARK'], body: log }
     ];
 }
@@ -6759,21 +6772,23 @@ function poPdf() {
         doc.setDrawColor(70); doc.line(x, y, x + 65, y);
         doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(20); doc.text(t, x + 32.5, y + 6, { align: 'center' });
     });
-    _report().forEach((t, n) => {
+    const onRecords = document.querySelector('#poSection .hub-title')?.textContent === 'Records';
+    _report().slice(0, onRecords ? 1 : 2).forEach((t, n) => {
+        const keep = t.head.map((h, k) => h === 'FACTORY NAME' || !t.body.length || t.body.some(r => String(r[k] ?? '') !== ''));
+        t = { name: t.name, head: t.head.filter((h, k) => keep[k]), body: t.body.map(r => r.filter((v, k) => keep[k])) };
         if (n) doc.addPage();
         const header = () => {
             doc.setFillColor(226, 227, 232); doc.rect(0, 0, W, 34, 'F');
             doc.setTextColor(30, 34, 45); doc.setFont('helvetica', 'bold'); doc.setFontSize(18);
             doc.text('GLOBE INTERNATIONAL INDUSTRIES', 10, 12);
             doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
-            doc.text(`PURCHASE ORDERS - ${t.name.toUpperCase()} REPORT`, 10, 20);
+            doc.text(`PURCHASE ORDERS DEPARTMENT - ${t.name.toUpperCase()} REPORT`, 10, 20);
             doc.setFontSize(9); doc.setTextColor(90); doc.text(stamp, 10, 27);
         };
         const totals = t.head.map((h, k) => ['QTY', 'USED', 'REMAINING', 'CTN'].includes(h) ? t.body.reduce((a, r) => a + (Number(r[k]) || 0), 0) : '');
         const first = totals.findIndex(v => v !== '');
-        totals[first - 1] = 'GRAND TOTAL';
-        doc.autoTable({
-            head: [t.head], body: t.body, foot: [totals], showFoot: 'lastPage', theme: 'grid',
+                doc.autoTable({
+            head: [t.head], body: t.body, foot: [[{ content: 'GRAND TOTAL', colSpan: first, styles: { halign: 'center' } }, ...totals.slice(first)]], showFoot: 'lastPage', theme: 'grid',
             margin: { top: 38, left: 10, right: 10, bottom: 14 },
             styles: { fontSize: 8, halign: 'center', valign: 'middle', cellPadding: 2.5, lineColor: [210, 212, 218], lineWidth: 0.2 },
             headStyles: { fillColor: [226, 227, 232], textColor: [30, 34, 45], fontStyle: 'bold' },
@@ -6870,6 +6885,44 @@ async function poImport() {   // one-time copy from the old PO system; adds miss
     if (b.classList.contains('on') && box.classList.contains('grp-items')) open(box.previousElementSibling, true);
   })).observe(side, { subtree: true, attributes: true, attributeFilter: ['class'] });
 })();
+</script>
+<script>
+// ===== PO views: order / used / remaining everywhere, permanent delete =====
+const _cards = rows => `<div class="hub-stats">${[['ORDER QTY', _sum(rows, r => r.i.qty)], ['USED QTY', _sum(rows, r => r.used)], ['REMAINING', _sum(rows, r => r.rem)]].map(([l, v]) => `<div class="stat-card"><div class="stat-value">${_n(v)}</div><div class="stat-label">${l}</div></div>`).join('')}</div>`;
+
+const _consumeBase = PO_VIEWS.consume;
+PO_VIEWS.consume = () => _cards(_rows()) + _consumeBase() + _stock();
+function poLeft() {
+    const sel = document.getElementById('cf_item').value, r = _rows().find(x => x.p.id + '|' + x.i.id === sel);
+    const q = Number(document.getElementById('cf_totalStickers').value) || 0;
+    document.getElementById('cf_left').textContent = r ? `Order ${_n(r.i.qty)}  |  Used ${_n(r.used)}  |  Remaining ${_n(r.rem)}  |  After deduction ${_n(r.rem - q)}` : '';
+}
+
+PO_VIEWS.records = () => `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><input type="search" placeholder="Search…" oninput="document.querySelectorAll('#poSection tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none')"><button class="btn btn-excel" onclick="poExport()">⬇ EXPORT JSON</button><button class="btn btn-print" onclick="poImport()">IMPORT OLD POs</button></div>` + _cards(_rows()) +
+    _table(['PO NO', 'DATE', 'FACTORY', 'BRAND', 'SUPPLIER', 'ITEM', 'ORDER QTY', 'USED QTY', 'REMAINING', 'STATUS', 'ENTERED BY', ''], _rows().map(r => `<tr><td><b>${_e(r.p.pono)}</b></td><td>${_e(r.p.date)}</td><td>${_e(r.p.factory)}</td><td>${_e(r.p.buyer)}</td><td>${_e(r.p.supplier)}</td><td class="po-wrap">${_e(r.i.desc)}</td><td>${_n(r.i.qty)}</td><td>${_n(r.used)}</td><td><b>${_n(r.rem)}</b></td><td>${_tag(r)}</td><td>${_e(r.p.enteredBy)}</td><td>${isViewer() ? '' : `<div class="po-act"><button class="btn btn-print" data-id="${_e(r.p.id)}" onclick="_poEdit=this.dataset.id;openPO('entry',true)">EDIT</button> <button class="btn btn-delete" data-id="${_e(r.p.id)}" onclick="poDelete(this.dataset.id)">✕</button></div>`}</td></tr>`));
+
+async function poDelete(id) {
+    const p = _po.find(x => x.id === id);
+    if (!p || !confirm(`Delete PO ${p.pono} with all its items and consumption? This cannot be undone.`)) return;
+    // also purges POs that were deleted earlier and still showed RESTORE
+    if (await poSave(list => { for (let i = list.length - 1; i >= 0; i--) if (list[i].id === id || list[i].deleted) list.splice(i, 1); })) poDraw('records');
+}
+
+PO_VIEWS.brands = () => {
+    const g = {};
+    _rows().forEach(r => (g[r.p.buyer || '—'] = g[r.p.buyer || '—'] || []).push(r));
+    return Object.entries(g).map(([b, rows]) => `<div class="section-label" style="margin-top:20px">${_e(b)} — ${new Set(rows.map(r => r.p.id)).size} PO</div>` + _cards(rows) + _stockTable(rows)).join('') || 'No data yet';
+};
+
+PO_VIEWS.charts = () => {
+    const g = {};
+    _rows().forEach(r => (g[r.p.id] = g[r.p.id] || []).push(r));
+    const bar = r => {
+        const used = Math.min(100, Math.max(0, r.pct));
+        return `<div style="margin:14px 0"><div style="font-weight:600;margin-bottom:6px">${_e(r.i.desc)}</div><div style="display:flex;height:20px;border-radius:5px;overflow:hidden;background:#cfe8d8"><div style="width:${used}%;background:var(--blue)"></div></div><div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:6px;font-size:13px"><span>Order: <b>${_n(r.i.qty)}</b></span><span style="color:var(--blue)">■ Used: <b>${_n(r.used)}</b> (${Math.round(r.pct)}%)</span><span style="color:var(--success)">■ Remaining: <b>${_n(r.rem)}</b></span><span>${_tag(r)}</span></div></div>`;
+    };
+    return Object.values(g).map(rows => `<div class="form-section"><div class="section-label">${_e(rows[0].p.pono)} — ${_e(rows[0].p.buyer)}</div>${rows.map(bar).join('')}</div>`).join('') || 'No data yet';
+};
 </script>
 </body>
 </html>
