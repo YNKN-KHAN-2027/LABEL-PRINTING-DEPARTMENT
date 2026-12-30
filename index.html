@@ -5025,7 +5025,10 @@ function filterStickerTable() {
     document.querySelectorAll('#stickerTableBody tr').forEach(row => {
         const textMatch = row.innerText.toLowerCase().includes(q);
         const dateMatch = !dateFilter || row.getAttribute('data-date') === dateFilter;
-        const show = textMatch && dateMatch;
+        const cellText = n => (row.children[n]?.innerText || '').trim();
+        const boxMatch = (!_stBrand || cellText(1) === _stBrand) && (!_stStyle || cellText(2) === _stStyle);
+        const show = textMatch && dateMatch && boxMatch;
+        if (!show) { const hidden = row.querySelector('.sticker-row-checkbox'); if (hidden) hidden.checked = false; }
         row.style.display = show ? '' : 'none';
         if (show) {
             const cb = row.querySelector('.sticker-row-checkbox');
@@ -5040,7 +5043,7 @@ function filterStickerTable() {
 }
 
 function toggleStickerSelectAll(src) {
-    document.querySelectorAll('.sticker-row-checkbox').forEach(cb => cb.checked = src.checked);
+    document.querySelectorAll('.sticker-row-checkbox').forEach(cb => cb.checked = src.checked && cb.closest('tr').style.display !== 'none');
 }
 
 async function deleteSelectedStickerRows() {
@@ -6922,6 +6925,88 @@ PO_VIEWS.charts = () => {
         return `<div style="margin:14px 0"><div style="font-weight:600;margin-bottom:6px">${_e(r.i.desc)}</div><div style="display:flex;height:20px;border-radius:5px;overflow:hidden;background:#cfe8d8"><div style="width:${used}%;background:var(--blue)"></div></div><div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:6px;font-size:13px"><span>Order: <b>${_n(r.i.qty)}</b></span><span style="color:var(--blue)">■ Used: <b>${_n(r.used)}</b> (${Math.round(r.pct)}%)</span><span style="color:var(--success)">■ Remaining: <b>${_n(r.rem)}</b></span><span>${_tag(r)}</span></div></div>`;
     };
     return Object.values(g).map(rows => `<div class="form-section"><div class="section-label">${_e(rows[0].p.pono)} — ${_e(rows[0].p.buyer)}</div>${rows.map(bar).join('')}</div>`).join('') || 'No data yet';
+};
+</script>
+<style>
+#stBoxes .st-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;}
+#stBoxes button{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 16px;cursor:pointer;text-align:left;font-weight:700;color:var(--text);min-width:150px;}
+#stBoxes button small{display:block;font-weight:500;color:var(--muted);margin-top:3px;}
+#stBoxes button.on{border:2px solid var(--blue);background:#e8eefd;}
+</style>
+<script>
+// ===== brand / style boxes above sticker records search =====
+var _stBrand = '', _stStyle = '';
+function stDrawBoxes() {
+    const search = document.getElementById('stickerSearchInput');
+    let host = document.getElementById('stBoxes');
+    if (!host) { host = document.createElement('div'); host.id = 'stBoxes'; host.className = 'no-print'; search.parentElement.before(host); }
+    const group = (list, key) => list.reduce((g, r) => { const k = String(r[key] || '').trim(); if (k) (g[k] = g[k] || []).push(r); return g; }, {});
+    const row = (groups, sel, type) => `<div class="st-row">${Object.keys(groups).sort().map(k => `<button type="button" class="${k === sel ? 'on' : ''}" data-t="${type}" data-k="${_lesc(k)}">${_lesc(k)}<small>${groups[k].length} records · ${groups[k].reduce((t, r) => t + (Number(r.totalSticker) || 0), 0).toLocaleString('en-US')} stickers</small></button>`).join('')}</div>`;
+    const brands = group(stickerRecords, 'brand');
+    if (!brands[_stBrand]) _stBrand = _stStyle = '';
+    const styles = _stBrand ? group(brands[_stBrand], 'styleNo') : {};
+    if (!styles[_stStyle]) _stStyle = '';
+    host.innerHTML = row(brands, _stBrand, 'brand') + (_stBrand ? row(styles, _stStyle, 'style') : '');
+    host.querySelectorAll('button').forEach(b => b.onclick = () => {
+        const k = b.dataset.k;
+        if (b.dataset.t === 'brand') { _stBrand = _stBrand === k ? '' : k; _stStyle = ''; } else _stStyle = _stStyle === k ? '' : k;
+        document.getElementById('stickerSelectAll') && (document.getElementById('stickerSelectAll').checked = false);
+        stDrawBoxes();
+        filterStickerTable();
+    });
+}
+const _stRender = window.renderStickerTable;
+window.renderStickerTable = function () { const out = _stRender.apply(this, arguments); stDrawBoxes(); filterStickerTable(); return out; };
+
+// ===== edit a consumption entry =====
+let _cfEdit = null;
+const _cfDraw = window.poDraw;
+window.poDraw = function (tab) {
+    _cfEdit = null;
+    _cfDraw(tab);
+    if (tab !== 'consume' || isViewer()) return;
+    document.querySelectorAll('#poSection button[data-c]').forEach(del => {
+        if (!del.textContent.includes('✕')) return;
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn btn-print'; b.textContent = 'EDIT';
+        b.onclick = () => cfStart(del.dataset.p, del.dataset.c);
+        const box = document.createElement('div'); box.className = 'po-act';
+        del.replaceWith(box); box.append(b, del);
+    });
+};
+function cfStart(pid, cid) {
+    const c = _po.find(p => p.id === pid)?.consumptions.find(x => x.id === cid);
+    if (!c) return;
+    _cfEdit = { pid, cid };
+    document.getElementById('cf_item').value = pid + '|' + c.itemId;
+    _CF.forEach(x => { const k = x.split(':')[0]; document.getElementById('cf_' + k).value = c[k] ?? ''; });
+    const btn = document.querySelector('#poSection button[onclick="poConsume()"]');
+    btn.textContent = 'SAVE CHANGES';
+    if (!document.getElementById('cfCancel')) btn.insertAdjacentHTML('afterend', ' <button type="button" id="cfCancel" class="btn btn-print" onclick="poDraw(\'consume\')">CANCEL</button>');
+    document.getElementById('cf_left').textContent = 'Editing an existing entry';
+    document.getElementById('cf_item').closest('.form-section').scrollIntoView({ behavior: 'smooth' });
+}
+const _cfAdd = window.poConsume;
+window.poConsume = async function () {
+    if (!_cfEdit) return _cfAdd();
+    const { pid, cid } = _cfEdit;
+    const [newPid, iid] = document.getElementById('cf_item').value.split('|');
+    const data = {};
+    _CF.forEach(x => { const k = x.split(':')[0]; data[k] = document.getElementById('cf_' + k).value.trim(); });
+    data.totalStickers = Math.floor(Number(data.totalStickers)); data.totalCTN = Number(data.totalCTN) || 0;
+    if (!newPid || !(data.totalStickers > 0)) { alert('Select an item and enter the quantity.'); return; }
+    let done = false;
+    const ok = await poSave(list => {
+        const from = list.find(p => p.id === pid), to = list.find(p => p.id === newPid);
+        const old = from?.consumptions.find(x => x.id === cid), it = to?.items.find(i => i.id === iid);
+        if (!old || !it) { alert('This entry was changed on another device.'); return; }
+        const rem = it.qty - _sum((to.consumptions || []).filter(c => !c.deleted && c.id !== cid && c.itemId === iid), c => c.totalStickers);
+        if (data.totalStickers > rem && !confirm(`Requested quantity ${_n(data.totalStickers)} exceeds available ${_n(rem)}. Continue?`)) return;
+        from.consumptions = from.consumptions.filter(x => x.id !== cid);
+        (to.consumptions = to.consumptions || []).push({ ...old, ...data, itemId: iid, editedBy: currentUser.name });
+        done = true;
+    });
+    if (ok && done) poDraw('consume');
 };
 </script>
 </body>
