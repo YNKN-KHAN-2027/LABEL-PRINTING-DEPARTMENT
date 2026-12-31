@@ -1141,7 +1141,7 @@ body.has-side{padding-left:0!important;}
 .form-field textarea{height:auto;padding:10px 12px!important;}
 .form-grid{gap:14px 16px!important;}
 #poSection .form-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
-#poSection .po-item{grid-template-columns:2.4fr repeat(5,minmax(0,1fr));background:#f6f8fc;border:1px solid #e4e7ee;border-radius:10px;padding:14px;margin-top:14px;}
+#poSection .po-item{grid-template-columns:2.4fr repeat(4,minmax(0,1fr));background:#f6f8fc;border:1px solid #e4e7ee;border-radius:10px;padding:14px;margin-top:14px;}
 #poSection .po-actions{display:flex;justify-content:space-between;gap:10px;margin-top:16px;border-top:1px solid #e4e7ee;padding-top:16px;}
 }
 @media screen and (max-width:1000px){#poSection .form-grid,#poSection .po-item{grid-template-columns:repeat(2,minmax(0,1fr));}}
@@ -1155,6 +1155,56 @@ body.has-side{padding-left:0!important;}
 #poSection .po-act{display:flex;gap:6px;justify-content:center;}
 #poSection .po-act .btn{margin:0!important;height:32px;min-height:32px;min-width:0;width:auto;padding:0 12px!important;font-size:11px;line-height:1;}
 }
+</style>
+<style id="po-cf-buttons">
+@media screen{
+#poSection .form-section > .btn{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;height:42px;min-width:180px;margin:4px 10px 0 0!important;padding:0 24px!important;vertical-align:middle;}
+#poSection .form-section > #cfCancel{background:#fff!important;color:var(--text)!important;border:1px solid #c3ccd4!important;}
+}
+</style>
+<style id="login-pro">
+@media screen{
+#loginOverlay{background:#eef1f6!important;}
+#loginOverlay .lgx-bg,#loginOverlay .lgx-streaks,#loginOverlay .lgx-glow,#loginOverlay .lgx-blob,#loginOverlay .lgx-chip,#loginOverlay .lgx-scan,#loginOverlay .lgx-feature{display:none!important;}
+#loginOverlay .lgx-shell{border-radius:16px!important;box-shadow:0 24px 60px rgba(15,23,42,.16)!important;transform:none!important;overflow:hidden;}
+#loginOverlay .lgx-hero{background:#0f172a!important;position:relative;}
+#loginOverlay .lgx-hero::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:linear-gradient(90deg,#2456e6,#38bdf8 55%,#2dd4bf);}
+#loginOverlay .lgx-hello{font-weight:700!important;letter-spacing:0!important;}
+#loginOverlay .lgx-lead{color:#aab4c6!important;}
+#loginOverlay .lgx-device-card{box-shadow:none!important;border-radius:12px!important;}
+#loginOverlay .lgx-device{animation:none!important;transform:none!important;}
+#loginOverlay .lgx-form{background:#fff!important;}
+#loginOverlay .lgx-eyebrow{color:#2456e6!important;letter-spacing:1.5px!important;}
+#loginOverlay .lgx-title{color:#0f172a!important;letter-spacing:0!important;}
+#loginOverlay .lgx-field{background:#fff!important;border:1px solid #cbd5e1!important;border-radius:10px!important;box-shadow:none!important;}
+#loginOverlay .lgx-field:focus-within{border-color:#2456e6!important;box-shadow:0 0 0 3px rgba(36,86,230,.18)!important;}
+#loginOverlay .lgx-tile{background:transparent!important;color:#64748b!important;box-shadow:none!important;}
+#loginOverlay .lgx-field input{border:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;}
+#loginOverlay .lgx-btn{background:#2456e6!important;border-radius:10px!important;box-shadow:none!important;letter-spacing:1px!important;}
+#loginOverlay .lgx-btn:hover{background:#1c46c2!important;transform:none!important;}
+#loginOverlay .lgx-btn:focus-visible{outline:3px solid rgba(36,86,230,.4)!important;outline-offset:2px;}
+/* welcome screen after login */
+#loginSplash{background:#0f172a!important;}
+#loginSplash .login-logo-ring{display:none!important;}
+#loginSplash .login-logo-area{background:#fff!important;color:#0f172a!important;border-radius:18px!important;box-shadow:none!important;border:0!important;animation:none!important;}
+#loginSplash .login-logo-area *{color:#0f172a!important;-webkit-text-fill-color:#0f172a!important;}
+#loginSplash .login-logo-wrap::before,#loginSplash .login-logo-wrap::after{display:none!important;}
+#loginSplash .splash-hello{color:#fff!important;font-size:22px!important;font-weight:700!important;letter-spacing:4px!important;}
+#loginSplash .splash-co{color:#8b95a7!important;}
+#loginSplash .splash-bar{background:#243049!important;}
+#loginSplash .splash-bar i{background:linear-gradient(90deg,#2456e6,#38bdf8 55%,#2dd4bf)!important;}
+}
+</style>
+<style id="splash-big">
+@media screen{
+#loginSplash .login-logo-wrap,#loginSplash .login-logo-area{width:150px!important;height:150px!important;}
+#loginSplash .splash-logo{margin-bottom:56px!important;}
+#loginSplash .login-logo-area span{font-size:28px!important;line-height:1.25!important;font-weight:800!important;}
+#loginSplash .splash-hello{font-size:34px!important;letter-spacing:7px!important;margin-top:8px;}
+#loginSplash .splash-co{font-size:15px!important;letter-spacing:4px!important;margin-top:12px!important;color:#aab4c6!important;}
+#loginSplash .splash-bar{width:260px!important;height:4px!important;margin-top:28px!important;}
+}
+@media screen and (max-width:600px){#loginSplash .splash-hello{font-size:26px!important;}#loginSplash .splash-co{font-size:11px!important;letter-spacing:2px!important;}}
 </style>
 </head>
 <body>
@@ -1459,6 +1509,13 @@ function lgxForgot(e) { if (e) e.preventDefault(); document.getElementById('lgxH
                         <div><div class="stat-value" id="statStickerSizes">0</div><div class="stat-label">Active Sizes</div></div>
                     </div>
                 </div>
+<div class="hub-stats-label" style="margin-top:16px;">Purchase Orders</div>
+<div class="hub-stats">
+<div class="stat-card"><div class="stat-icon si-blue"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9zM15 5h4v15H5V5h4M9 12h6M9 16h6"/></svg></div><div><div class="stat-value" id="statPoCount">0</div><div class="stat-label">Purchase Orders</div></div></div>
+<div class="stat-card"><div class="stat-icon si-gold"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5H5v14h14v-6M17 4l3 3-8 8H9v-3z"/></svg></div><div><div class="stat-value" id="statPoQty">0</div><div class="stat-label">Order Qty</div></div></div>
+<div class="stat-card"><div class="stat-icon si-green"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></div><div><div class="stat-value" id="statPoUsed">0</div><div class="stat-label">Used Qty</div></div></div>
+<div class="stat-card"><div class="stat-icon si-navy"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v5h-7zM4 14h7v6H4zM13 12h7v8h-7z"/></svg></div><div><div class="stat-value" id="statPoLeft">0</div><div class="stat-label">Remaining</div></div></div>
+</div>
             </div>
 
             <div class="hub-heading">ACETATE LABELS</div>
@@ -1576,38 +1633,51 @@ function lgxForgot(e) { if (e) e.preventDefault(); document.getElementById('lgxH
             <div class="hub-heading" style="margin-top:28px;">PURCHASE ORDERS</div>
 <div class="hub-grid">
 <div class="hub-card" onclick="openPO('dashboard')">
+<div class="hub-card-icon-wrap iw-gold"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v5h-7zM4 14h7v6H4zM13 12h7v8h-7z"/></svg></div>
 <div class="hub-card-title">DASHBOARD</div>
-<div class="hub-card-sub">Purchase Orders</div>
+<div class="hub-card-sub">Totals, balance &amp;<br>quantity alerts</div>
 <span class="hub-card-go">OPEN →</span>
 </div>
 <div class="hub-card" onclick="openPO('entry')">
+<div class="hub-card-icon-wrap iw-blue"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5H5v14h14v-6M17 4l3 3-8 8H9v-3z"/></svg></div>
 <div class="hub-card-title">DATA ENTRY</div>
-<div class="hub-card-sub">Purchase Orders</div>
+<div class="hub-card-sub">Add purchase orders<br>and their items</div>
 <span class="hub-card-go">OPEN →</span>
 </div>
 <div class="hub-card" onclick="openPO('consume')">
-<div class="hub-card-title">Consumption</div>
-<div class="hub-card-sub">Purchase Orders</div>
+<div class="hub-card-icon-wrap iw-green"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></div>
+<div class="hub-card-title">CONSUMPTION</div>
+<div class="hub-card-sub">Deduct used quantities<br>from each PO</div>
 <span class="hub-card-go">OPEN →</span>
 </div>
 <div class="hub-card" onclick="openPO('records')">
+<div class="hub-card-icon-wrap iw-gold"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9zM15 5h4v15H5V5h4M9 12h6M9 16h6"/></svg></div>
 <div class="hub-card-title">RECORDS</div>
-<div class="hub-card-sub">Purchase Orders</div>
+<div class="hub-card-sub">View, search, edit &amp;<br>export PO records</div>
+<span class="hub-card-go">OPEN →</span>
+</div>
+<div class="hub-card" onclick="openPO('value')">
+<div class="hub-card-icon-wrap iw-purple"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M16 7H10a3 3 0 000 6h4a3 3 0 010 6H7"/></svg></div>
+<div class="hub-card-title">VALUE</div>
+<div class="hub-card-sub">Material &amp; label<br>prices and totals</div>
 <span class="hub-card-go">OPEN →</span>
 </div>
 <div class="hub-card" onclick="openPO('brands')">
+<div class="hub-card-icon-wrap iw-blue"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8h.1"/></svg></div>
 <div class="hub-card-title">BRANDS</div>
-<div class="hub-card-sub">Purchase Orders</div>
+<div class="hub-card-sub">Purchase orders<br>per brand</div>
 <span class="hub-card-go">OPEN →</span>
 </div>
 <div class="hub-card" onclick="openPO('charts')">
+<div class="hub-card-icon-wrap iw-green"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></div>
 <div class="hub-card-title">CHARTS</div>
-<div class="hub-card-sub">Purchase Orders</div>
+<div class="hub-card-sub">Ordered, used &amp;<br>remaining per item</div>
 <span class="hub-card-go">OPEN →</span>
 </div>
 <div class="hub-card" onclick="openPO('team')">
+<div class="hub-card-icon-wrap iw-purple"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-7 12-7 12 0M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></svg></div>
 <div class="hub-card-title">TEAM</div>
-<div class="hub-card-sub">Purchase Orders</div>
+<div class="hub-card-sub">Purchase orders<br>per team member</div>
 <span class="hub-card-go">OPEN →</span>
 </div>
 </div>
@@ -5202,6 +5272,29 @@ function exportStickersToPDF() {
     ];
 
     // مجموع العرض = 277mm ويملا الصفحة من غير ما يضغط أي عمود
+    // each column is as wide as its longest text; the font shrinks only if needed,
+    // and the colour list (column 3) is the one that wraps when a list is too long
+    const AVAIL = 277, PAD = 1.8;
+    let size = 9, widths;
+    do {
+        size -= 0.25;
+        widths = HEAD.map((h, k) => {
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(7);
+            const head = Math.max(...h.split('\n').map(x => doc.getTextWidth(x)));
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(size);
+            const body = Math.max(0, ...selData.slice(0, -1).map(r => doc.getTextWidth(String(r[k] ?? ''))));
+            return Math.max(head, body) + PAD * 2 + 1.5;
+        });
+    } while (widths.reduce((x, y) => x + y, 0) > AVAIL && size > 7);
+    const total = widths.reduce((x, y) => x + y, 0);
+    if (total <= AVAIL) widths = widths.map(w => w * AVAIL / total);
+    else {
+        const others = total - widths[3];
+        widths[3] = Math.max(45, AVAIL - others);
+        const fix = (AVAIL - widths[3]) / others;
+        if (fix < 1) widths = widths.map((w, k) => k === 3 ? w : w * fix);
+    }
+
     doc.autoTable({
         head:[HEAD],
         body: selData,
@@ -5209,7 +5302,7 @@ function exportStickersToPDF() {
         theme: 'grid',
         margin: { left: 10, right: 10, top: 12, bottom: 28 },
         styles: {
-            fontSize: 8.5,              // خط الجسم أكبر شوية لأن العرض أريح
+            fontSize: size,              // خط الجسم أكبر شوية لأن العرض أريح
             halign:'center', valign:'middle',
             cellPadding: 1.8,
             fillColor: PDF_CELL_BG,
@@ -5223,19 +5316,7 @@ function exportStickersToPDF() {
             cellPadding: 1.2,
             minCellHeight: 9
         },
-        columnStyles: {
-            0: { cellWidth: 24 },
-            1: { cellWidth: 30 },
-            2: { cellWidth: 26 },
-            3: { cellWidth: 52 },
-            4: { cellWidth: 30 },
-            5: { cellWidth: 24 },
-            6: { cellWidth: 16 },
-            7: { cellWidth: 14 },
-            8: { cellWidth: 13 },
-            9: { cellWidth: 28 },
-            10: { cellWidth: 20 }
-        },
+        columnStyles: Object.fromEntries(widths.map((w, k) => [k, { cellWidth: w }])),
         rowPageBreak: 'avoid',
         willDrawPage: d => { if (d.pageNumber > 1) pdfGrayPage(doc); }
     });
@@ -6635,7 +6716,7 @@ function toggleToolFull(){
 }
 window.addEventListener('resize', _fitToolFrame);
 </script>
-<nav id="side" class="no-print"><div class="brand">GII Label Printing<small>Label &amp; Printing Department</small></div><button data-s="hub" onclick="showHub()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><h4>Acetate</h4><button data-s="acetateDashboard" onclick="showSection('acetateDashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Dashboard</button><button data-s="dataEntry" onclick="showSection('dataEntry')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>Data entry</button><button data-s="records" onclick="showSection('records')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>Records</button><button data-s="acetateBrand" onclick="showSection('acetateBrand')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8h.1"/></svg>Brands</button><button data-s="charts" onclick="showSection('charts')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Charts</button><button data-s="team" onclick="showSection('team')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-7 12-7 12 0M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></svg>Team</button><h4>Sticker</h4><button data-s="stickerDashboard" onclick="showSection('stickerDashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Dashboard</button><button data-s="stickerEntry" onclick="showSection('stickerEntry')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>Data entry</button><button data-s="stickerRecords" onclick="showSection('stickerRecords')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>Records</button><button data-s="stickerBrand" onclick="showSection('stickerBrand')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8h.1"/></svg>Brands</button><button data-s="stickerCharts" onclick="showSection('stickerCharts')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Charts</button><button data-s="stickerTeam" onclick="showSection('stickerTeam')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-7 12-7 12 0M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></svg>Team</button><h4>Purchase Orders</h4><button data-s="po-dashboard" onclick="openPO('dashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Dashboard</button><button data-s="po-entry" onclick="openPO('entry')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>Data entry</button><button data-s="po-consume" onclick="openPO('consume')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>Consumption</button><button data-s="po-records" onclick="openPO('records')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>Records</button><button data-s="po-brands" onclick="openPO('brands')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8h.1"/></svg>Brands</button><button data-s="po-charts" onclick="openPO('charts')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Charts</button><button data-s="po-team" onclick="openPO('team')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-7 12-7 12 0M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></svg>Team</button><h4>More</h4><button data-s="otherSticker" onclick="showSection('otherSticker')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10l-6 6H4zM14 20v-6h6"/></svg>Other sticker</button><button data-s="tools" onclick="showSection('tools')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 005 5l-9 9-4-4 9-9z"/></svg>Tools</button></nav>
+<nav id="side" class="no-print"><div class="brand">GII Label Printing<small>Label &amp; Printing Department</small></div><button data-s="hub" onclick="showHub()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><h4>Acetate</h4><button data-s="acetateDashboard" onclick="showSection('acetateDashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Dashboard</button><button data-s="dataEntry" onclick="showSection('dataEntry')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>Data entry</button><button data-s="records" onclick="showSection('records')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>Records</button><button data-s="acetateBrand" onclick="showSection('acetateBrand')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8h.1"/></svg>Brands</button><button data-s="charts" onclick="showSection('charts')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Charts</button><button data-s="team" onclick="showSection('team')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-7 12-7 12 0M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></svg>Team</button><h4>Sticker</h4><button data-s="stickerDashboard" onclick="showSection('stickerDashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Dashboard</button><button data-s="stickerEntry" onclick="showSection('stickerEntry')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>Data entry</button><button data-s="stickerRecords" onclick="showSection('stickerRecords')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>Records</button><button data-s="stickerBrand" onclick="showSection('stickerBrand')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8h.1"/></svg>Brands</button><button data-s="stickerCharts" onclick="showSection('stickerCharts')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Charts</button><button data-s="stickerTeam" onclick="showSection('stickerTeam')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-7 12-7 12 0M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></svg>Team</button><h4>Purchase Orders</h4><button data-s="po-dashboard" onclick="openPO('dashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Dashboard</button><button data-s="po-entry" onclick="openPO('entry')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>Data entry</button><button data-s="po-consume" onclick="openPO('consume')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>Consumption</button><button data-s="po-records" onclick="openPO('records')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>Records</button><button data-s="po-value" onclick="openPO('value')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>Value</button><button data-s="po-brands" onclick="openPO('brands')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8h.1"/></svg>Brands</button><button data-s="po-charts" onclick="openPO('charts')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Charts</button><button data-s="po-team" onclick="openPO('team')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-7 12-7 12 0M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></svg>Team</button><h4>More</h4><button data-s="otherSticker" onclick="showSection('otherSticker')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10l-6 6H4zM14 20v-6h6"/></svg>Other sticker</button><button data-s="tools" onclick="showSection('tools')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 005 5l-9 9-4-4 9-9z"/></svg>Tools</button></nav>
 <script>
 (function () {
   const mark = n => document.querySelectorAll('#side button').forEach(b => b.classList.toggle('on', b.dataset.s === n));
@@ -6676,7 +6757,7 @@ function _group(key, label) {
     return _table([label, 'POs', 'QTY', 'USED', 'VALUE'], Object.entries(g).map(([k, a]) => `<tr><td><b>${_e(k)}</b></td><td>${a.length}</td><td>${_n(_sum(a, _qty))}</td><td>${_n(_sum(a, _used))}</td><td>${_n(_sum(a, _val))}</td></tr>`));
 }
 const _field = (id, label, v, type) => `<div class="form-field"><label>${label}</label><input id="po_${id}" type="${type || 'text'}" value="${_e(v || '')}"></div>`;
-const _item = i => `<div class="form-grid po-item" data-id="${_e((i || {}).id || '')}">${['desc:ITEM', 'uom:UOM', 'qty:QTY', 'price:PRICE', 'cost:COST', 'sellingPrice:SELLING PRICE'].map(x => { const [k, l] = x.split(':'); return `<div class="form-field"><label>${l}</label><input data-k="${k}" value="${_e((i || {})[k] ?? '')}"></div>`; }).join('')}</div>`;
+const _item = i => `<div class="form-grid po-item" data-id="${_e((i || {}).id || '')}">${['desc:ITEM', 'uom:UOM', 'qty:QTY', 'price:MATERIAL PRICE', 'cost:LABEL PRICE'].map(x => { const [k, l] = x.split(':'); return `<div class="form-field"><label>${l}</label><input data-k="${k}" value="${_e((i || {})[k] ?? '')}"></div>`; }).join('')}</div>`;
 const PO_VIEWS = {
     dashboard() {
         const a = _live(), q = _sum(a, _qty), u = _sum(a, _used);
@@ -6750,10 +6831,12 @@ async function poCons(pid, cid, deleted) {
 }
 // ---------------- Excel / PDF export ----------------
 function _report() {
-    const bal = _rows().map(r => [r.p.pono, r.p.date || '', r.p.buyer || '', r.p.factory || '', r.p.supplier || '', r.i.desc, r.i.qty, r.used, r.rem, r.rem <= 0 ? 'FINISHED' : r.pct >= 90 ? 'CRITICAL' : r.pct >= 70 ? 'LOW' : 'AVAILABLE']);
+    const bal = _rows().map(r => [r.p.pono, r.p.date || '', r.p.buyer || '', r.p.factory || '', r.p.supplier || '', r.i.desc, r.i.qty, r.used, r.rem, ..._priceCells(r), r.rem <= 0 ? 'FINISHED' : r.pct >= 90 ? 'CRITICAL' : r.pct >= 70 ? 'LOW' : 'AVAILABLE']);
     const log = _live().flatMap(p => (p.consumptions || []).filter(c => !c.deleted).map(c => [c.date || '', p.pono, (p.items.find(i => i.id === c.itemId) || {}).desc || '', c.brand || '', c.styleNo || '', c.color || '', c.part || '', Number(c.totalCTN) || 0, Number(c.totalStickers) || 0, c.enteredBy || '', c.remark || '']));
+    const head = ['PO NO', 'DATE', 'BRAND', 'FACTORY NAME', 'SUPPLIER', 'ITEM', 'QTY', 'USED', 'REMAINING', 'MATERIAL PRICE', 'MATERIAL TOTAL', 'LABEL PRICE', 'LABEL TOTAL', 'STATUS'];
+    const keep = head.map(h => _isValue() || !/PRICE|TOTAL/.test(h));
     return [
-        { name: 'Balance', head: ['PO NO', 'DATE', 'BRAND', 'FACTORY NAME', 'SUPPLIER', 'ITEM', 'QTY', 'USED', 'REMAINING', 'STATUS'], body: bal },
+        { name: 'Balance', head: head.filter((h, k) => keep[k]), body: bal.map(r => r.filter((v, k) => keep[k])) },
         { name: 'Consumption', head: ['DATE', 'PO NO', 'ITEM', 'BRAND', 'STYLE', 'COLOR', 'PART', 'CTN', 'QTY', 'BY', 'REMARK'], body: log }
     ];
 }
@@ -6775,7 +6858,7 @@ function poPdf() {
         doc.setDrawColor(70); doc.line(x, y, x + 65, y);
         doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(20); doc.text(t, x + 32.5, y + 6, { align: 'center' });
     });
-    const onRecords = document.querySelector('#poSection .hub-title')?.textContent === 'Records';
+    const onRecords = document.querySelector('#poSection .hub-title')?.textContent === 'Records' || _isValue();
     _report().slice(0, onRecords ? 1 : 2).forEach((t, n) => {
         const keep = t.head.map((h, k) => h === 'FACTORY NAME' || !t.body.length || t.body.some(r => String(r[k] ?? '') !== ''));
         t = { name: t.name, head: t.head.filter((h, k) => keep[k]), body: t.body.map(r => r.filter((v, k) => keep[k])) };
@@ -6785,15 +6868,25 @@ function poPdf() {
             doc.setTextColor(30, 34, 45); doc.setFont('helvetica', 'bold'); doc.setFontSize(18);
             doc.text('GLOBE INTERNATIONAL INDUSTRIES', 10, 12);
             doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
-            doc.text(`LABEL PRINTING DEPARTMENT - ${t.name.toUpperCase()} REPORT`, 10, 20);
+            doc.text(`PURCHASE ORDERS DEPARTMENT - ${_isValue() ? 'VALUE' : t.name.toUpperCase()} REPORT`, 10, 20);
             doc.setFontSize(9); doc.setTextColor(90); doc.text(stamp, 10, 27);
         };
-        const totals = t.head.map((h, k) => ['QTY', 'USED', 'REMAINING', 'CTN'].includes(h) ? t.body.reduce((a, r) => a + (Number(r[k]) || 0), 0) : '');
+        const totals = t.head.map((h, k) => ['QTY', 'USED', 'REMAINING', 'CTN', 'MATERIAL TOTAL', 'LABEL TOTAL'].includes(h) ? _r4(t.body.reduce((a, r) => a + (Number(r[k]) || 0), 0)) : '');
         const first = totals.findIndex(v => v !== '');
-                doc.autoTable({
+                // size every column to its longest text; shrink the font only as far as needed to keep one line per cell
+        const avail = W - 20, pad = _isValue() ? 0.8 : 1.5;
+        let size = 9, widths;
+        do {
+            size -= 0.25; doc.setFontSize(size);
+            widths = t.head.map((h, k) => Math.max(...[[h, 'bold'], ...t.body.map(r => [r[k], 'normal']), [totals[k], 'bold']].map(([v, w]) => { doc.setFont('helvetica', w); return doc.getTextWidth(String(v ?? '')); })) + pad * 2 + 1.5);
+        } while (widths.reduce((x, y) => x + y, 0) > avail && size > 5);
+        const scale = avail / widths.reduce((x, y) => x + y, 0);
+        const columnStyles = Object.fromEntries(widths.map((w, k) => [k, { cellWidth: w * scale }]));
+        doc.autoTable({
+            columnStyles,
             head: [t.head], body: t.body, foot: [[{ content: 'GRAND TOTAL', colSpan: first, styles: { halign: 'center' } }, ...totals.slice(first)]], showFoot: 'lastPage', theme: 'grid',
             margin: { top: 38, left: 10, right: 10, bottom: 14 },
-            styles: { fontSize: 8, halign: 'center', valign: 'middle', cellPadding: 2.5, lineColor: [210, 212, 218], lineWidth: 0.2 },
+            styles: { fontSize: size, halign: 'center', valign: 'middle', cellPadding: { top: 3, bottom: 3, left: pad, right: pad }, lineColor: [210, 212, 218], lineWidth: 0.2 },
             headStyles: { fillColor: [226, 227, 232], textColor: [30, 34, 45], fontStyle: 'bold' },
             footStyles: { fillColor: [226, 227, 232], textColor: [30, 34, 45], fontStyle: 'bold' },
             didDrawPage: header
@@ -6806,7 +6899,7 @@ function poPdf() {
     doc.save(`purchase_orders_${_today()}.pdf`);
 }
 function poDraw(tab) {
-    const names = { dashboard: 'Dashboard', entry: 'Data Entry', consume: 'Consumption', records: 'Records', brands: 'Brands', charts: 'Charts', team: 'Team' };
+    const names = { dashboard: 'Dashboard', entry: 'Data Entry', consume: 'Consumption', value: 'Value', records: 'Records', brands: 'Brands', charts: 'Charts', team: 'Team' };
     document.getElementById('poSection').innerHTML = `<div class="section-back-bar no-print"><button class="btn-back" onclick="showHub()">← MAIN MENU</button></div><div class="hub-hero" style="margin-bottom:18px"><div class="hub-hello">PURCHASE ORDERS</div><div class="hub-title">${names[tab]}</div></div>` + (tab === 'entry' ? '' : `<div class="no-print" style="display:flex;gap:8px;margin-bottom:14px"><button class="btn btn-excel" onclick="poExcel()">⬇ EXPORT EXCEL</button><button class="btn btn-print" onclick="poPdf()">⬇ EXPORT PDF</button></div>`) + PO_VIEWS[tab]();
 }
 async function openPO(tab, keep) {
@@ -6891,6 +6984,10 @@ async function poImport() {   // one-time copy from the old PO system; adds miss
 </script>
 <script>
 // ===== PO views: order / used / remaining everywhere, permanent delete =====
+const _r4 = v => Math.round((Number(v) || 0) * 10000) / 10000;
+const _money = v => _r4(v).toLocaleString('en-US', { maximumFractionDigits: 4 });
+const _priceCells = r => [r.i.price, r.i.qty * r.i.price, r.i.cost, r.i.qty * r.i.cost].map(_r4);
+const _priceCards = rows => `<div class="hub-stats">${[['MATERIAL TOTAL', _sum(rows, r => r.i.qty * r.i.price)], ['LABEL TOTAL', _sum(rows, r => r.i.qty * r.i.cost)]].map(([l, v]) => `<div class="stat-card"><div class="stat-value">${_money(v)}</div><div class="stat-label">${l}</div></div>`).join('')}</div>`;
 const _cards = rows => `<div class="hub-stats">${[['ORDER QTY', _sum(rows, r => r.i.qty)], ['USED QTY', _sum(rows, r => r.used)], ['REMAINING', _sum(rows, r => r.rem)]].map(([l, v]) => `<div class="stat-card"><div class="stat-value">${_n(v)}</div><div class="stat-label">${l}</div></div>`).join('')}</div>`;
 
 const _consumeBase = PO_VIEWS.consume;
@@ -6910,6 +7007,10 @@ async function poDelete(id) {
     // also purges POs that were deleted earlier and still showed RESTORE
     if (await poSave(list => { for (let i = list.length - 1; i >= 0; i--) if (list[i].id === id || list[i].deleted) list.splice(i, 1); })) poDraw('records');
 }
+
+PO_VIEWS.value = () => _cards(_rows()) + _priceCards(_rows()) +
+    _table(['PO NO', 'DATE', 'BRAND', 'FACTORY NAME', 'SUPPLIER', 'ITEM', 'QTY', 'USED', 'REMAINING', 'MATERIAL PRICE', 'MATERIAL TOTAL', 'LABEL PRICE', 'LABEL TOTAL', 'STATUS'], _rows().map(r => `<tr><td><b>${_e(r.p.pono)}</b></td><td>${_e(r.p.date)}</td><td>${_e(r.p.buyer)}</td><td>${_e(r.p.factory)}</td><td>${_e(r.p.supplier)}</td><td class="po-wrap">${_e(r.i.desc)}</td><td>${_n(r.i.qty)}</td><td>${_n(r.used)}</td><td><b>${_n(r.rem)}</b></td>${_priceCells(r).map(v => `<td>${_money(v)}</td>`).join('')}<td>${_tag(r)}</td></tr>`));
+const _isValue = () => document.querySelector('#poSection .hub-title')?.textContent === 'Value';
 
 PO_VIEWS.brands = () => {
     const g = {};
@@ -7008,6 +7109,28 @@ window.poConsume = async function () {
     });
     if (ok && done) poDraw('consume');
 };
+</script>
+<script>
+// ===== Purchase Orders totals on the home page =====
+async function poHomeStats() {
+    try {
+        _po = await poRead();
+        const rows = _rows();
+        const set = (id, v) => document.getElementById(id).textContent = _n(v);
+        set('statPoCount', _live().length);
+        set('statPoQty', _sum(rows, r => r.i.qty));
+        set('statPoUsed', _sum(rows, r => r.used));
+        set('statPoLeft', _sum(rows, r => r.rem));
+        return true;
+    } catch (e) { console.warn('PO totals', e); return false; }
+}
+const _homeHub = window.showHub;
+window.showHub = function () {
+    const out = _homeHub.apply(this, arguments);
+    if (currentUser && document.getElementById('poSection').style.display === 'none') setTimeout(poHomeStats, 0);
+    return out;
+};
+const _homeWait = setInterval(async () => { if (currentUser && await poHomeStats()) clearInterval(_homeWait); }, 1500);
 </script>
 </body>
 </html>
