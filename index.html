@@ -6868,7 +6868,7 @@ function poPdf() {
             doc.setTextColor(30, 34, 45); doc.setFont('helvetica', 'bold'); doc.setFontSize(18);
             doc.text('GLOBE INTERNATIONAL INDUSTRIES', 10, 12);
             doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
-            doc.text(`PURCHASE ORDERS DEPARTMENT - ${_isValue() ? 'VALUE' : t.name.toUpperCase()} REPORT`, 10, 20);
+            doc.text(`LABEL PRINTING DEPARTMENT - ${_isValue() ? 'VALUE' : t.name.toUpperCase()} REPORT`, 10, 20);
             doc.setFontSize(9); doc.setTextColor(90); doc.text(stamp, 10, 27);
         };
         const totals = t.head.map((h, k) => ['QTY', 'USED', 'REMAINING', 'CTN', 'MATERIAL TOTAL', 'LABEL TOTAL'].includes(h) ? _r4(t.body.reduce((a, r) => a + (Number(r[k]) || 0), 0)) : '');
